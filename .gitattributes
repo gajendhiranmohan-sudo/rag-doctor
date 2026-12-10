@@ -1,0 +1,4 @@
+# Keep LF everywhere so fixtures and baselines are byte-identical on every OS.
+* text=auto eol=lf
+*.png binary
+*.db binary

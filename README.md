@@ -116,11 +116,12 @@ Fill in `rag_adapter.py` with your retriever:
 
 ```python
 # rag_adapter.py
-def retrieve(question: str) -> list[dict]:          # or list[rd.Chunk], or async def
+def retrieve(question: str) -> list[dict]:  # or list[rd.Chunk], or async def
     hits = my_vectorstore.search(question, k=50)
     return [{"text": h.text, "id": h.id, "score": h.score} for h in hits]
 
-def answer(question: str, chunks) -> str:           # optional
+
+def answer(question: str, chunks) -> str:  # optional
     return my_llm_chain(question, chunks)
 ```
 
@@ -144,7 +145,7 @@ import ragdoctor as rd
 testset = rd.load_testset("tests/rag/testset.jsonl")
 report = rd.evaluate(testset, retrieve=retrieve, answer=answer, k=[1, 5, 10])
 
-report.print()                         # rich table
+report.print()  # rich table
 report.to_html("rag_report.html")
 
 gate = rd.Gate.from_baseline("tests/rag/baseline.json", max_drop={"recall@5": 0.02})
@@ -270,10 +271,12 @@ Plain registries with decorators. Entry-point discovery (the `ragdoctor.plugins`
 @rd.metric("precision@k", per_k=True)
 def precision_at_k(case: rd.CaseResult, k: int) -> float: ...
 
-@rd.classifier(priority=50)          # rules run in priority order; first match wins
+
+@rd.classifier(priority=50)  # rules run in priority order; first match wins
 def stale_doc_rule(case, ctx) -> rd.Failure | None: ...
 
-@rd.judge("faithfulness")            # v0.2: (question, answer, chunks) -> score 0..1 + reason
+
+@rd.judge("faithfulness")  # v0.2: (question, answer, chunks) -> score 0..1 + reason
 class MyJudge(rd.Judge): ...
 ```
 
